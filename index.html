@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ed">
+  <meta name="description" content="言外 WORDWANDER 收集世界各地有意思的词。随便翻翻，看看别的语言怎样说日常。">
+  <title>言外 WORDWANDER｜言有尽，意无穷</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f3ed;
+      --surface: #ffffff;
+      --ink: #181817;
+      --muted: #64645f;
+      --line: #c9c9c0;
+      --accent: #f06443;
+      --accent-ink: #181817;
+      --soft: #e7e7df;
+      --shadow: rgba(70, 62, 48, .16);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #181817;
+      --surface: #232321;
+      --ink: #f3f3ed;
+      --muted: #b8b8af;
+      --line: #484843;
+      --soft: #30302d;
+      --shadow: rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+    ::selection { background: var(--accent); color: #181817; }
+
+    .shell { width: min(1400px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #181817;
+      font-size: 22px;
+      font-weight: 900;
+      transform: rotate(-10deg);
+    }
+    .brand-name { font-size: 20px; line-height: 1; font-weight: 900; letter-spacing: .08em; }
+    .brand-en { margin-top: 5px; font: 9px/1.1 ui-monospace, monospace; letter-spacing: .18em; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .nav-button:hover { background: var(--soft); }
+    .nav-button:active { transform: translateY(1px); }
+    .count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      margin-left: 6px;
+      padding-inline: 5px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: 11px/1 ui-monospace, monospace;
+    }
+
+    .hero {
+      min-height: calc(100dvh - 80px);
+      display: grid;
+      grid-template-columns: minmax(300px, .78fr) minmax(520px, 1.22fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: center;
+      padding-block: 48px 64px;
+    }
+    .hero-copy { position: relative; }
+    .kicker { display: flex; align-items: center; gap: 10px; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .12em; }
+    .kicker::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+    h1 { margin: 24px 0; font-size: clamp(52px, 5.6vw, 84px); line-height: 1.08; letter-spacing: -.07em; font-weight: 950; }
+    .hero-intro { max-width: 360px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .shuffle-button {
+      margin-top: 32px;
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 15px 24px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 var(--accent);
+      transition: box-shadow .2s, transform .2s;
+      white-space: nowrap;
+    }
+    .shuffle-button:hover { box-shadow: 5px 5px 0 var(--accent); transform: translate(-2px, -2px); }
+    .shuffle-button:active { box-shadow: 1px 1px 0 var(--accent); transform: translate(1px, 1px); }
+    .shuffle-button:disabled { cursor: wait; opacity: .7; }
+    .key { padding: 3px 7px; border: 1px solid currentColor; border-radius: 5px; font: 10px/1.2 ui-monospace, monospace; opacity: .65; }
+    .hero-note { margin-top: 22px; color: var(--muted); font-size: 12px; }
+
+    .card-stage { position: relative; padding: 10px 18px 20px 0; }
+    .card-stage::before {
+      content: "";
+      position: absolute;
+      inset: 28px 0 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      transform: rotate(2.2deg);
+      background: var(--soft);
+    }
+    .word-card {
+      position: relative;
+      min-height: 570px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #181817;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #181817;
+      box-shadow: 0 18px 45px var(--shadow);
+      transform-origin: 50% 100%;
+      transition: opacity .18s, transform .18s;
+    }
+    .word-card.is-leaving { opacity: 0; transform: translateY(16px) rotate(-1.5deg); }
+    .word-card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -45px;
+      top: 58px;
+      border: 1px solid rgba(24,24,23,.32);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px var(--accent), 0 0 0 17px rgba(24,24,23,.22), 0 0 0 34px var(--accent), 0 0 0 35px rgba(24,24,23,.14);
+      pointer-events: none;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 20px; padding: 24px 28px; border-bottom: 1px dashed rgba(24,24,23,.45); font: 11px/1.4 ui-monospace, monospace; letter-spacing: .08em; }
+    .card-top span:last-child { text-align: right; }
+    .card-body { flex: 1; padding: clamp(30px, 4vw, 54px) clamp(26px, 5vw, 64px) 30px; }
+    .word-language { margin: 0 0 16px; font-size: 13px; font-weight: 700; }
+    .word {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(54px, 6.5vw, 102px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      overflow-wrap: anywhere;
+    }
+    .word[data-long="true"] { font-size: clamp(42px, 5vw, 74px); }
+    .pronunciation { min-height: 22px; margin: 12px 0 32px; font: 12px/1.6 ui-monospace, monospace; }
+    .literal { max-width: 520px; margin: 0; font-size: clamp(20px, 2vw, 27px); line-height: 1.55; font-weight: 800; letter-spacing: -.025em; }
+    .quip { display: flex; gap: 12px; margin-top: 26px; max-width: 480px; font-size: 14px; line-height: 1.75; }
+    .quip-label { flex: none; height: 24px; padding: 2px 7px; border: 1px solid #181817; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .quip p { margin: 0; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 28px; border-top: 1px dashed rgba(24,24,23,.45); }
+    .card-actions { display: flex; gap: 8px; }
+    .card-action {
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid rgba(24,24,23,.5);
+      border-radius: 999px;
+      background: transparent;
+      color: #181817;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .card-action:hover, .card-action[aria-pressed="true"] { background: #181817; color: var(--accent); }
+    .card-action:active { transform: translateY(1px); }
+    .card-index { font: 12px/1 ui-monospace, monospace; }
+    .stage-caption { position: absolute; right: -9px; bottom: 42px; padding: 8px 12px; background: var(--ink); color: var(--paper); font: 9px/1 ui-monospace, monospace; letter-spacing: .14em; transform: rotate(90deg) translateX(100%); transform-origin: right bottom; }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); }
+    .ticker-track { width: max-content; display: flex; gap: 30px; align-items: center; padding-block: 13px; animation: ticker 28s linear infinite; font-size: 13px; }
+    .ticker-track span:nth-child(even) { color: var(--accent); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .collection { padding-block: 96px 110px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    h2 { margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.15; letter-spacing: -.055em; }
+    .section-heading p { max-width: 320px; margin: 0; color: var(--muted); line-height: 1.8; font-size: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-block: 36px; }
+    .filter {
+      min-height: 42px;
+      padding: 9px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .filter:hover { background: var(--soft); }
+    .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .word-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .word-tile {
+      position: relative;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .22s, border-color .22s, box-shadow .22s;
+    }
+    .word-tile:nth-child(5n + 1) { background: var(--soft); }
+    .word-tile:hover { transform: translateY(-5px) rotate(-.4deg); border-color: var(--ink); box-shadow: 0 12px 24px var(--shadow); }
+    .word-tile:active { transform: translateY(-1px); }
+    .tile-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: 11px/1.4 ui-monospace, monospace; }
+    .tile-word { margin: 27px 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(27px, 3vw, 40px); font-style: italic; line-height: 1.1; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .tile-quip { margin: auto 0 0; max-width: 32ch; font-size: 13px; line-height: 1.75; color: var(--muted); }
+    .tile-arrow { position: absolute; right: 20px; bottom: 20px; font-size: 20px; }
+    .more-wrap { text-align: center; margin-top: 34px; }
+    .more-button { border: 0; border-bottom: 1px solid var(--ink); padding: 8px 2px; background: transparent; color: var(--ink); cursor: pointer; }
+
+    .manifesto { border-top: 1px solid var(--line); }
+    .manifesto-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-block: 64px; }
+    .manifesto-big { margin: 0; max-width: 650px; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.45; letter-spacing: -.045em; font-weight: 800; }
+    .manifesto-big span { background: var(--accent); color: #181817; padding-inline: .12em; }
+    .manifesto-side { align-self: end; max-width: 430px; }
+    .manifesto-side p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .manifesto-side small { font: 11px/1.6 ui-monospace, monospace; }
+    footer { display: flex; justify-content: space-between; gap: 24px; padding-block: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+
+    dialog {
+      width: min(720px, calc(100% - 32px));
+      max-height: min(760px, calc(100dvh - 48px));
+      padding: 0;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+    }
+    dialog::backdrop { background: rgba(18,18,17,.6); backdrop-filter: blur(5px); }
+    .dialog-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .dialog-head h2 { font-size: 26px; }
+    .close-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; font-size: 20px; }
+    .pocket-list { display: grid; gap: 0; padding: 0 26px 26px; }
+    .pocket-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .pocket-word { font-family: Georgia, serif; font-style: italic; font-size: 27px; }
+    .pocket-meaning { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .pocket-actions { display: flex; gap: 8px; }
+    .pocket-actions button { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); padding: 7px 12px; cursor: pointer; }
+    .empty { padding: 70px 26px 80px; text-align: center; }
+    .empty-mark { font-family: Georgia, serif; font-size: 72px; font-style: italic; color: var(--accent); }
+    .empty h3 { margin: 10px 0; font-size: 24px; }
+    .empty p { color: var(--muted); line-height: 1.8; }
+    .toast { position: fixed; left: 50%; bottom: 28px; z-index: 10; transform: translate(-50%, 20px); padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1023px) {
+      .hero { grid-template-columns: .75fr 1.25fr; gap: 30px; }
+      .word-card { min-height: 540px; }
+      .word-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-body { padding-inline: 32px; }
+      .word { font-size: clamp(48px, 7vw, 72px); }
+      .word[data-long="true"] { font-size: clamp(36px, 5.5vw, 58px); }
+    }
+
+    @media (max-width: 767px) {
+      .shell { width: min(100% - 32px, 620px); }
+      .topbar { height: 68px; }
+      .brand-en { display: none; }
+      .brand-name { font-size: 18px; }
+      .brand-mark { width: 30px; height: 30px; font-size: 19px; }
+      .nav-button { padding-inline: 12px; font-size: 12px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 44px 48px; gap: 42px; }
+      h1 { margin-block: 18px; font-size: clamp(52px, 16vw, 72px); }
+      .hero-intro { font-size: 14px; }
+      .shuffle-button { margin-top: 24px; }
+      .hero-note { display: none; }
+      .card-stage { padding-right: 10px; }
+      .word-card { min-height: 520px; }
+      .card-top { padding: 18px 20px; }
+      .card-body { padding: 32px 22px 26px; }
+      .word { font-size: clamp(48px, 15vw, 72px); }
+      .word[data-long="true"] { font-size: clamp(35px, 10.5vw, 54px); }
+      .pronunciation { margin-bottom: 26px; }
+      .literal { font-size: 21px; }
+      .card-bottom { padding: 16px 20px; }
+      .stage-caption { display: none; }
+      .collection { padding-block: 64px 72px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 16px; }
+      .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+      .filter { flex: none; }
+      .word-grid { grid-template-columns: 1fr; gap: 12px; }
+      .word-tile { min-height: 200px; }
+      .tile-word { font-size: 36px; }
+      .manifesto-inner { grid-template-columns: 1fr; gap: 28px; padding-block: 48px; }
+      footer { flex-direction: column; gap: 8px; }
+      .pocket-item { grid-template-columns: 1fr; gap: 14px; }
+      .toast { width: max-content; max-width: calc(100% - 32px); text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .ticker-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="言外首页">
+      <span class="brand-mark" aria-hidden="true">言</span>
+      <span><span class="brand-name">言外</span><span class="brand-en" style="display:block">WORDWANDER</span></span>
+    </a>
+    <nav class="nav-actions" aria-label="网站功能">
+      <button class="nav-button" id="theme-toggle" type="button" aria-label="切换到夜间模式">夜间</button>
+      <button class="nav-button" id="pocket-open" type="button">我的口袋<span class="count" id="favorite-count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="kicker">A SMALL MUSEUM OF WORDS</div>
+        <h1 id="hero-title">言有尽，<br>意无穷。</h1>
+        <p class="hero-intro">看看别的语言，怎样说日常。</p>
+        <button class="shuffle-button" id="shuffle" type="button"><span>随便翻一个词</span><span class="key">SPACE</span></button>
+        <p class="hero-note"><span id="word-total">30</span> 个词 · 6 个主题 · 随便看看</p>
+      </div>
+
+      <div class="card-stage">
+        <article class="word-card" id="word-card" aria-live="polite">
+          <div class="card-top"><span id="card-category">人间关系</span><span>WORDWANDER®<br>NO. <span id="card-number">001</span></span></div>
+          <div class="card-body">
+            <p class="word-language" id="word-language"></p>
+            <h2 class="word" id="word"></h2>
+            <p class="pronunciation" id="pronunciation"></p>
+            <p class="literal" id="literal"></p>
+            <div class="quip"><span class="quip-label">换个说法</span><p id="quip"></p></div>
+          </div>
+          <div class="card-bottom">
+            <div class="card-actions">
+              <button class="card-action" id="favorite" type="button" aria-pressed="false">☆ 收进口袋</button>
+              <button class="card-action" id="share" type="button">分享给朋友 ↗</button>
+            </div>
+            <span class="card-index" id="card-index">01 / 30</span>
+          </div>
+        </article>
+        <span class="stage-caption" aria-hidden="true">ADMIT ONE · FOR THE CURIOUS</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>不会发音，也能看懂意思</span><span>＊</span><span>词很短，日常很长</span><span>＊</span><span>今日宜随便翻翻</span><span>＊</span>
+        <span>不会发音，也能看懂意思</span><span>＊</span><span>词很短，日常很长</span><span>＊</span><span>今日宜随便翻翻</span><span>＊</span>
+      </div>
+    </div>
+
+    <section class="shell collection" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <h2 id="collection-title">按主题翻翻</h2>
+        <p>词义认真写，联想随便看。</p>
+      </div>
+      <div class="filters" id="filters" aria-label="按主题筛选"></div>
+      <div class="word-grid" id="word-grid"></div>
+      <div class="more-wrap"><button class="more-button" id="more" type="button">展开整面词墙 ↓</button></div>
+    </section>
+
+    <section class="manifesto" aria-label="关于言外">
+      <div class="shell manifesto-inner">
+        <p class="manifesto-big">同一种生活，<br>换一种<span>说法</span>。</p>
+        <div class="manifesto-side">
+          <p>有的词讲日常，有的词讲心事。看懂就行，不必背诵。</p>
+          <small>释义与联想分开写。<br>收藏只保存在你的浏览器里。</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>言外 WORDWANDER · A SMALL MUSEUM OF WORDS</span><span>有空再来。</span></footer>
+
+  <dialog id="pocket" aria-labelledby="pocket-title">
+    <div class="dialog-head"><h2 id="pocket-title">我的词语口袋</h2><button class="close-button" id="pocket-close" type="button" aria-label="关闭">×</button></div>
+    <div id="pocket-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const words = [
+      { id: "joldas", word: "joldas", language: "哈萨克语", pronunciation: "/ dʒolˈdɑs /", category: "人间关系", literal: "jol 是路，-das 表示同行者。既是伙伴，也可以指配偶。", quip: "爱人，也就是长期同行的人。" },
+      { id: "sobremesa", word: "sobremesa", language: "西班牙语", pronunciation: "/ so.bɾeˈme.sa /", category: "日常小事", literal: "字面是“在餐桌上”。指饭后不离席，继续聊天的那段时间。", quip: "饭吃完了，话还没说完。" },
+      { id: "komorebi", word: "木漏れ日", language: "日语 · こもれび", pronunciation: "komorebi", category: "自然来信", literal: "阳光从树叶的缝隙间漏下来，落成的斑驳光影。", quip: "树叶负责挡光，也负责好看。" },
+      { id: "fernweh", word: "Fernweh", language: "德语", pronunciation: "/ ˈfɛʁnveː /", category: "去远方", literal: "fern 是远方，Weh 是疼痛。对未曾抵达之地的思念。", quip: "远方还没去，已经想了好几遍。" },
+      { id: "saudade", word: "saudade", language: "葡萄牙语", pronunciation: "/ sɐwˈðaðɨ /", category: "奇妙感受", literal: "对人、地方或往昔的深切怀念，失落里也留着温柔。", quip: "不只是想念，还挺舍不得。" },
+      { id: "hiraeth", word: "hiraeth", language: "威尔士语", pronunciation: "/ ˈhɪraɪ̯θ /", category: "奇妙感受", literal: "对故乡、旧日，或某个无法重返之处的复杂乡愁。", quip: "想家，也想回不去的从前。" },
+      { id: "retrouvailles", word: "retrouvailles", language: "法语", pronunciation: "/ ʁə.tʁu.vɑj /", category: "人间关系", literal: "由“再次”与“找到”构成。久别重逢时的那份喜悦。", quip: "又见一面，高兴也得有个词。" },
+      { id: "jeong", word: "정", language: "韩语", pronunciation: "jeong", category: "人间关系", literal: "长期相处后产生的牵挂、熟悉与联结，不限于爱情。", quip: "处久了，就有感情。" },
+      { id: "tsundoku", word: "積ん読", language: "日语 · つんどく", category: "日常小事", literal: "把书买回来堆着，却一直没读的行为。", quip: "买书如山倒，读书如抽丝。" },
+      { id: "gokotta", word: "gökotta", language: "瑞典语", pronunciation: "/ ˈjœːkˌɔta /", category: "自然来信", literal: "清晨特意早起，到户外听鸟鸣、迎接一天。", quip: "早起不为锻炼，为听鸟叫。" },
+      { id: "sprezzatura", word: "sprezzatura", language: "意大利语", pronunciation: "/ sprettsaˈtuːra /", category: "生活哲学", literal: "一种不着痕迹的从容：看似毫不费力，背后自有功夫。", quip: "看似随便，其实练过。" },
+      { id: "hygge", word: "hygge", language: "丹麦语", pronunciation: "/ ˈhuːɡə /", category: "日常小事", literal: "温暖、舒适、自在的氛围，以及和亲近之人共享的安宁。", quip: "舒服、暖和，最好还有熟人。" },
+      { id: "meraki", word: "μεράκι", language: "希腊语", pronunciation: "meraki", category: "生活哲学", literal: "带着热爱与创造力做事，把自己的一部分放进作品里。", quip: "把热爱也算进成本。" },
+      { id: "ubuntu", word: "ubuntu", language: "恩古尼语族", pronunciation: "/ ʊˈbʊntʊ /", category: "生活哲学", literal: "一种强调彼此联结的伦理观，常概括为“我因我们而存在”。", quip: "谁都不是单独过日子的。" },
+      { id: "resfeber", word: "resfeber", language: "瑞典语", pronunciation: "/ ˈreːsˌfeːbər /", category: "去远方", literal: "旅行开始前，期待与紧张交织、心里七上八下的状态。", quip: "人还没出门，心已经忙起来了。" },
+      { id: "waldeinsamkeit", word: "Waldeinsamkeit", language: "德语", pronunciation: "/ ˈvaltˌʔaɪ̯nzaːmkaɪ̯t /", category: "自然来信", literal: "Wald 是森林，Einsamkeit 是孤独。独自置身森林的感受。", quip: "一个人散步，一路都是树。" },
+      { id: "petrichor", word: "petrichor", language: "英语", pronunciation: "/ ˈpɛtrɪkɔːr /", category: "自然来信", literal: "雨水落在干燥土壤上时，空气里出现的清新气味。", quip: "雨有声音，也有气味。" },
+      { id: "apricity", word: "apricity", language: "英语 · 罕用词", pronunciation: "/ əˈprɪsɪti /", category: "自然来信", literal: "冬天阳光的温暖。一个古老而少用的词。", quip: "天冷，阳光倒挺热心。" },
+      { id: "sisu", word: "sisu", language: "芬兰语", pronunciation: "/ ˈsisu /", category: "生活哲学", literal: "面对逆境时的韧劲、勇气与不肯轻易放弃的决心。", quip: "累归累，先别放弃。" },
+      { id: "lagom", word: "lagom", language: "瑞典语", pronunciation: "/ ˈlɑ̂ːɡɔm /", category: "生活哲学", literal: "不多不少，刚刚好。一种适度和平衡的生活态度。", quip: "差不多，恰恰好。" },
+      { id: "fika", word: "fika", language: "瑞典语", pronunciation: "/ ˈfiːka /", category: "日常小事", literal: "喝咖啡、吃点心、和人聊一会儿的休息时光。", quip: "喝咖啡，顺便聊两句。" },
+      { id: "gezellig", word: "gezellig", language: "荷兰语", pronunciation: "/ ɣəˈzɛləx /", category: "日常小事", literal: "既可以是环境温馨，也可以是相处愉快、有人情味。", quip: "地方普通，气氛很好。" },
+      { id: "gluggavedur", word: "gluggaveður", language: "冰岛语", pronunciation: "/ ˈklʏkːaˌvɛːðʏr /", category: "自然来信", literal: "字面是“窗天气”。隔着窗看很好，出去未必好受的天气。", quip: "窗里看好，出门拉倒。" },
+      { id: "utepils", word: "utepils", language: "挪威语", pronunciation: "/ ˈʉːtəpɪls /", category: "日常小事", literal: "ute 是户外，pils 是啤酒。在户外享用的啤酒。", quip: "太阳出来，啤酒也有了去处。" },
+      { id: "kummerspeck", word: "Kummerspeck", language: "德语", pronunciation: "/ ˈkʊmɐˌʃpɛk /", category: "日常小事", literal: "字面是“悲伤培根”。因情绪性进食而增加的体重。", quip: "心情不好，饭量知道。" },
+      { id: "razliubit", word: "разлюбить", language: "俄语", pronunciation: "razliubit", category: "人间关系", literal: "逐渐不再爱一个人。一个动词，装下感情慢慢退场的过程。", quip: "不爱了，也有一个动词。" },
+      { id: "toska", word: "тоска", language: "俄语", pronunciation: "/ tɐˈska /", category: "奇妙感受", literal: "一种难以说清的忧郁、苦闷或精神渴望，未必有具体对象。", quip: "说不上为什么不开心。" },
+      { id: "mono-no-aware", word: "物の哀れ", language: "日语 · もののあわれ", category: "奇妙感受", pronunciation: "mono no aware", literal: "面对万物无常时，那份淡淡的感动与怜惜。", quip: "知道会谢，还是看花。" },
+      { id: "cafune", word: "cafuné", language: "巴西葡萄牙语", pronunciation: "/ ka.fuˈnɛ /", category: "人间关系", literal: "用手指轻柔地梳理爱人头发的动作。", quip: "摸摸头，不用说话。" },
+      { id: "kuchisabishii", word: "口寂しい", language: "日语 · くちさびしい", category: "日常小事", pronunciation: "kuchisabishii", literal: "字面是“嘴巴寂寞”。不饿，但就是想吃点什么。", quip: "不饿，嘴闲着。" },
+      { id: "shemomedjamo", word: "შემომეჭამა", language: "格鲁吉亚语", pronunciation: "shemomedjamo", category: "日常小事", literal: "食物太好吃，已经很饱还是不知不觉全吃完了。", quip: "吃饱了，但没吃够。" },
+      { id: "tartle", word: "tartle", language: "苏格兰语", pronunciation: "/ ˈtɑːrtəl /", category: "奇妙感受", literal: "介绍别人时突然忘了对方名字，那一瞬间的迟疑。", quip: "名字就在嘴边，出不来。" },
+      { id: "age-otori", word: "上げ劣り", language: "日语 · あげおとり", category: "日常小事", pronunciation: "age-otori", literal: "剪完头发以后，看起来反而不如剪之前。", quip: "剪短了头发，也剪没了信心。" },
+      { id: "depaysement", word: "dépaysement", language: "法语", pronunciation: "/ de.pe.i.zə.mɑ̃ /", category: "去远方", literal: "离开熟悉环境后的新鲜感或不安，介于兴奋和想家之间。", quip: "有点新鲜，有点想家。" },
+      { id: "flaneur", word: "flâneur", language: "法语", pronunciation: "/ flɑ.nœʁ /", category: "去远方", literal: "在城市里漫无目的地闲逛，同时观察周遭的人。", quip: "随便走，顺便看人。" },
+      { id: "dolce-far-niente", word: "dolce far niente", language: "意大利语", pronunciation: "/ ˈdoltʃe far ˈnjɛnte /", category: "生活哲学", literal: "字面是“无所事事地甜美”。享受什么也不做的快乐。", quip: "没事做，也挺好。" }
+    ];
+
+    const categories = ["全部", "人间关系", "日常小事", "自然来信", "去远方", "奇妙感受", "生活哲学"];
+    const $ = (id) => document.getElementById(id);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let currentIndex = 0;
+    let activeCategory = "全部";
+    let expanded = false;
+    let isShuffling = false;
+    let toastTimer;
+    let favorites = loadJSON("wordwander-favorites", []);
+
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch { return fallback; }
+    }
+
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      $("toast").textContent = message;
+      $("toast").classList.add("show");
+      toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2400);
+    }
+
+    function updateFavoriteButton() {
+      const saved = favorites.includes(words[currentIndex].id);
+      $("favorite").setAttribute("aria-pressed", String(saved));
+      $("favorite").textContent = saved ? "★ 已在口袋" : "☆ 收进口袋";
+      $("favorite-count").textContent = favorites.length;
+    }
+
+    function renderWord(index, updateHash = true) {
+      currentIndex = index;
+      const item = words[index];
+      $("card-category").textContent = item.category;
+      $("card-number").textContent = String(index + 1).padStart(3, "0");
+      $("word-language").textContent = item.language;
+      $("word").textContent = item.word;
+      $("word").dataset.long = String(item.word.length > 12);
+      $("pronunciation").textContent = item.pronunciation;
+      $("literal").textContent = item.literal;
+      $("quip").textContent = item.quip;
+      $("card-index").textContent = `${String(index + 1).padStart(2, "0")} / ${words.length}`;
+      updateFavoriteButton();
+      document.title = `${item.word}｜言外 WORDWANDER`;
+      if (updateHash) history.replaceState(null, "", `#word=${item.id}`);
+    }
+
+    function shuffleWord() {
+      if (isShuffling) return;
+      isShuffling = true;
+      $("shuffle").disabled = true;
+      const candidates = words.map((_, i) => i).filter(i => i !== currentIndex && (activeCategory === "全部" || words[i].category === activeCategory));
+      const next = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : currentIndex;
+      $("word-card").classList.add("is-leaving");
+      setTimeout(() => {
+        renderWord(next);
+        $("word-card").classList.remove("is-leaving");
+        $("shuffle").disabled = false;
+        isShuffling = false;
+      }, reducedMotion.matches ? 0 : 190);
+    }
+
+    function renderFilters() {
+      $("filters").replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter";
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(category === activeCategory));
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          expanded = false;
+          renderFilters();
+          renderGrid();
+        });
+        $("filters").append(button);
+      });
+    }
+
+    function filteredWords() {
+      return words.map((item, index) => ({ ...item, index })).filter(item => activeCategory === "全部" || item.category === activeCategory);
+    }
+
+    function renderGrid() {
+      const list = filteredWords();
+      const visible = expanded ? list : list.slice(0, 9);
+      $("word-grid").replaceChildren();
+      visible.forEach(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "word-tile";
+        button.setAttribute("aria-label", `查看${item.language}词语 ${item.word}`);
+        button.innerHTML = `<span class="tile-meta"><span>${item.language}</span><span>${item.category}</span></span><span class="tile-word">${item.word}</span><span class="tile-quip">${item.quip}</span><span class="tile-arrow" aria-hidden="true">↗</span>`;
+        button.addEventListener("click", () => {
+          renderWord(item.index);
+          document.querySelector(".hero").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+        });
+        $("word-grid").append(button);
+      });
+      $("more").hidden = list.length <= 9;
+      $("more").textContent = expanded ? "收起一点 ↑" : `展开整面词墙 ↓（还有 ${list.length - 9} 个）`;
+    }
+
+    function toggleFavorite() {
+      const id = words[currentIndex].id;
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(savedId => savedId !== id);
+        showToast("已从口袋里拿出来");
+      } else {
+        favorites.push(id);
+        showToast("已收进口袋");
+      }
+      saveJSON("wordwander-favorites", favorites);
+      updateFavoriteButton();
+      renderPocket();
+    }
+
+    function renderPocket() {
+      const saved = words.filter(item => favorites.includes(item.id));
+      if (!saved.length) {
+        $("pocket-content").innerHTML = `<div class="empty"><div class="empty-mark">∅</div><h3>口袋还是空的</h3><p>看到喜欢的词，点一下「收进口袋」。</p></div>`;
+        return;
+      }
+      const list = document.createElement("div");
+      list.className = "pocket-list";
+      saved.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "pocket-item";
+        const info = document.createElement("div");
+        info.innerHTML = `<div class="pocket-word">${item.word}</div><div class="pocket-meaning">${item.language} · ${item.literal}</div>`;
+        const actions = document.createElement("div");
+        actions.className = "pocket-actions";
+        const view = document.createElement("button");
+        view.type = "button";
+        view.textContent = "看看";
+        view.addEventListener("click", () => {
+          $("pocket").close();
+          renderWord(words.findIndex(word => word.id === item.id));
+          window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+        });
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "移除";
+        remove.addEventListener("click", () => {
+          favorites = favorites.filter(id => id !== item.id);
+          saveJSON("wordwander-favorites", favorites);
+          updateFavoriteButton();
+          renderPocket();
+        });
+        actions.append(view, remove);
+        row.append(info, actions);
+        list.append(row);
+      });
+      $("pocket-content").replaceChildren(list);
+    }
+
+    async function shareWord() {
+      const item = words[currentIndex];
+      const text = `${item.word}（${item.language}）\n${item.literal}\n\n${item.quip}\n\n来自「言外 WORDWANDER」 ${location.href}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已复制，可以发给朋友了");
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        area.remove();
+        showToast(copied ? "已复制，可以发给朋友了" : "暂时无法复制，请手动记下这个词");
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      $("theme-toggle").textContent = theme === "dark" ? "日间" : "夜间";
+      $("theme-toggle").setAttribute("aria-label", theme === "dark" ? "切换到日间模式" : "切换到夜间模式");
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#181817" : "#f3f3ed";
+      saveJSON("wordwander-theme", JSON.stringify(theme));
+    }
+
+    $("shuffle").addEventListener("click", shuffleWord);
+    $("favorite").addEventListener("click", toggleFavorite);
+    $("share").addEventListener("click", shareWord);
+    $("more").addEventListener("click", () => { expanded = !expanded; renderGrid(); });
+    $("pocket-open").addEventListener("click", () => { renderPocket(); $("pocket").showModal(); });
+    $("pocket-close").addEventListener("click", () => $("pocket").close());
+    $("pocket").addEventListener("click", event => {
+      const rect = $("pocket").getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) $("pocket").close();
+    });
+    $("theme-toggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+    document.addEventListener("keydown", event => {
+      if (event.code === "Space" && !event.repeat && document.activeElement === document.body && !$("pocket").open) {
+        event.preventDefault();
+        shuffleWord();
+      }
+    });
+
+    const savedTheme = loadJSON("wordwander-theme", null);
+    applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    const initialId = new URLSearchParams(location.hash.slice(1)).get("word");
+    const initialIndex = words.findIndex(item => item.id === initialId);
+    $("word-total").textContent = words.length;
+    renderWord(initialIndex >= 0 ? initialIndex : 0, false);
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
