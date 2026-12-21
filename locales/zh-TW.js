@@ -8,6 +8,7 @@ window.WORDWANDER_I18N["zh-TW"] = {
     pocket: "我的口袋", heroTitle: "言有盡，<br>意無窮。", intro: "看看別的語言，怎樣說日常。",
     shuffle: "隨便翻一個詞", note: "{count} 個詞 · 6 個主題 · 隨便看看", quipLabel: "換個說法",
     save: "☆ 收進口袋", saved: "★ 已在口袋", share: "分享給朋友 ↗",
+    previous: "← 上一個", next: "下一個 →", swipeHint: "也可以在卡片上左右滑動", pagerAria: "詞語翻頁",
     ticker: ["不會發音，也能看懂意思", "詞很短，日常很長", "今日宜隨便翻翻"],
     collectionTitle: "按主題翻翻", collectionIntro: "詞義認真寫，聯想隨便看。", filterAria: "按主題篩選",
     showLess: "收起一點 ↑", showMore: "展開整面詞牆 ↓（還有 {count} 個）", viewWord: "查看{language}詞語 {word}",

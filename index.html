@@ -226,6 +226,12 @@
     .card-action:active { transform: translateY(1px); }
     .card-index { font: 12px/1 ui-monospace, monospace; }
     .stage-caption { position: absolute; right: -9px; bottom: 42px; padding: 8px 12px; background: var(--ink); color: var(--paper); font: 9px/1 ui-monospace, monospace; letter-spacing: .14em; transform: rotate(90deg) translateX(100%); transform-origin: right bottom; }
+    .mobile-pager { display: none; }
+    .word-card.is-dragging { transition: none; user-select: none; cursor: grabbing; }
+    .word-card.page-exit-left { opacity: 0; transform: translateX(-70px) rotate(-2deg); }
+    .word-card.page-exit-right { opacity: 0; transform: translateX(70px) rotate(2deg); }
+    .word-card.page-enter-left { opacity: 0; transform: translateX(-45px); transition: none; }
+    .word-card.page-enter-right { opacity: 0; transform: translateX(45px); transition: none; }
 
     .ticker { overflow: hidden; border-block: 1px solid var(--line); }
     .ticker-track { width: max-content; display: flex; gap: 30px; align-items: center; padding-block: 13px; animation: ticker 28s linear infinite; font-size: 13px; }
@@ -330,21 +336,51 @@
       .nav-button { padding-inline: 10px; font-size: 12px; }
       .language-select { width: 62px; padding-inline: 9px; }
       html[lang="en"] .brand-name { font-size: 13px; letter-spacing: .02em; }
-      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 44px 48px; gap: 42px; }
-      h1 { margin-block: 18px; font-size: clamp(52px, 16vw, 72px); }
-      .hero-intro { font-size: 14px; }
-      .shuffle-button { margin-top: 24px; }
-      .hero-note { display: none; }
-      .card-stage { padding-right: 10px; }
-      .word-card { min-height: 520px; }
-      .card-top { padding: 18px 20px; }
-      .card-body { padding: 32px 22px 26px; }
-      .word { font-size: clamp(48px, 15vw, 72px); }
-      .word[data-long="true"] { font-size: clamp(35px, 10.5vw, 54px); }
-      .pronunciation { margin-bottom: 26px; }
-      .literal { font-size: 21px; }
-      .card-bottom { padding: 16px 20px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-block: 26px 34px; gap: 24px; }
+      .hero-copy .kicker, .shuffle-button, .hero-note { display: none; }
+      h1 { margin: 0 0 12px; font-size: clamp(42px, 12vw, 58px); }
+      .hero-intro { font-size: 13px; line-height: 1.7; }
+      .card-stage { padding: 6px 8px 0 0; }
+      .card-stage::before { bottom: 76px; }
+      .word-card { min-height: 460px; touch-action: pan-y; }
+      .card-top { padding: 16px 20px; }
+      .card-body { padding: 26px 22px 22px; }
+      .word { font-size: clamp(44px, 13vw, 64px); }
+      .word[data-long="true"] { font-size: clamp(32px, 9.5vw, 50px); }
+      .pronunciation { margin-bottom: 22px; }
+      .literal { font-size: 19px; }
+      .quip { margin-top: 20px; font-size: 13px; }
+      .card-bottom { flex-wrap: wrap; padding: 14px 18px; gap: 12px; }
+      .card-action { min-height: 42px; }
+      .card-index { margin-left: auto; }
       .stage-caption { display: none; }
+      .mobile-pager {
+        position: sticky;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 3;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 14px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 10px 28px var(--shadow);
+      }
+      .pager-button {
+        min-height: 50px;
+        border: 1px solid var(--ink);
+        border-radius: 11px;
+        background: var(--ink);
+        color: var(--paper);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pager-button:first-child { background: transparent; color: var(--ink); }
+      .pager-button:active { transform: translateY(1px); }
+      .pager-button:disabled { opacity: .5; }
+      .swipe-hint { grid-column: 1 / -1; margin: 1px 0 2px; color: var(--muted); text-align: center; font-size: 11px; }
       .collection { padding-block: 64px 72px; }
       .section-heading { display: block; }
       .section-heading p { margin-top: 16px; }
@@ -419,6 +455,11 @@
             <span class="card-index" id="card-index">01 / 30</span>
           </div>
         </article>
+        <div class="mobile-pager" aria-label="手机翻页">
+          <button class="pager-button" id="previous-word" type="button">← 上一个</button>
+          <button class="pager-button" id="next-word" type="button">下一个 →</button>
+          <p class="swipe-hint" id="swipe-hint">也可以在卡片上左右滑动</p>
+        </div>
         <span class="stage-caption" aria-hidden="true">ADMIT ONE · FOR THE CURIOUS</span>
       </div>
     </section>

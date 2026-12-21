@@ -89,6 +89,41 @@ function shuffleWord() {
   }, reducedMotion.matches ? 0 : 190);
 }
 
+function stepWord(direction) {
+  if (isShuffling) return;
+  const list = filteredWords();
+  if (list.length < 2) return;
+  const position = list.findIndex(item => item.index === currentIndex);
+  const nextPosition = position === -1
+    ? (direction > 0 ? 0 : list.length - 1)
+    : (position + direction + list.length) % list.length;
+  const card = $("word-card");
+  const exitClass = direction > 0 ? "page-exit-left" : "page-exit-right";
+  const enterClass = direction > 0 ? "page-enter-right" : "page-enter-left";
+  isShuffling = true;
+  $("previous-word").disabled = true;
+  $("next-word").disabled = true;
+  resetSwipe();
+  card.classList.add(exitClass);
+  const delay = reducedMotion.matches ? 0 : 180;
+  setTimeout(() => {
+    renderWord(list[nextPosition].index);
+    card.classList.remove(exitClass);
+    card.classList.add(enterClass);
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove(enterClass)));
+    setTimeout(() => {
+      isShuffling = false;
+      $("previous-word").disabled = false;
+      $("next-word").disabled = false;
+    }, delay);
+  }, delay);
+}
+
+function scrollToWord() {
+  const target = window.matchMedia("(max-width: 767px)").matches ? document.querySelector(".card-stage") : document.querySelector(".hero");
+  target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+}
+
 function renderFilters() {
   $("filters").replaceChildren();
   categoryKeys.forEach(category => {
@@ -123,7 +158,7 @@ function renderGrid() {
     button.innerHTML = `<span class="tile-meta"><span>${item.language}</span><span>${item.category}</span></span><span class="tile-word">${item.word}</span><span class="tile-quip">${item.quip}</span><span class="tile-arrow" aria-hidden="true">↗</span>`;
     button.addEventListener("click", () => {
       renderWord(item.index);
-      document.querySelector(".hero").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+      scrollToWord();
     });
     $("word-grid").append(button);
   });
@@ -166,7 +201,7 @@ function renderPocket() {
     view.addEventListener("click", () => {
       $("pocket").close();
       renderWord(words.findIndex(word => word.id === item.id));
-      window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      scrollToWord();
     });
     const remove = document.createElement("button");
     remove.type = "button";
@@ -237,6 +272,10 @@ function applyLocale(code) {
   document.querySelector(".hero-note").innerHTML = `<span id="word-total">${words.length}</span>${template(locale.ui.note, { count: "" })}`;
   document.querySelector(".quip-label").textContent = locale.ui.quipLabel;
   $("share").textContent = locale.ui.share;
+  $("previous-word").textContent = locale.ui.previous;
+  $("next-word").textContent = locale.ui.next;
+  $("swipe-hint").textContent = locale.ui.swipeHint;
+  document.querySelector(".mobile-pager").setAttribute("aria-label", locale.ui.pagerAria);
   $("collection-title").textContent = locale.ui.collectionTitle;
   document.querySelector(".section-heading p").textContent = locale.ui.collectionIntro;
   $("filters").setAttribute("aria-label", locale.ui.filterAria);
@@ -256,6 +295,46 @@ function applyLocale(code) {
   renderPocket();
 }
 
+let swipeGesture = null;
+
+function resetSwipe() {
+  swipeGesture = null;
+  $("word-card").classList.remove("is-dragging");
+  $("word-card").style.transform = "";
+}
+
+$("word-card").addEventListener("pointerdown", event => {
+  if (isShuffling || !window.matchMedia("(max-width: 767px)").matches || event.target.closest("button, a")) return;
+  swipeGesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, dragging: false };
+  $("word-card").setPointerCapture(event.pointerId);
+});
+
+$("word-card").addEventListener("pointermove", event => {
+  if (!swipeGesture || swipeGesture.id !== event.pointerId) return;
+  swipeGesture.dx = event.clientX - swipeGesture.startX;
+  swipeGesture.dy = event.clientY - swipeGesture.startY;
+  const { dx, dy } = swipeGesture;
+  if (!swipeGesture.dragging && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) swipeGesture.dragging = true;
+  if (!swipeGesture.dragging) return;
+  event.preventDefault();
+  const offset = Math.max(-110, Math.min(110, dx * .65));
+  $("word-card").classList.add("is-dragging");
+  $("word-card").style.transform = `translateX(${offset}px) rotate(${offset * .018}deg)`;
+});
+
+$("word-card").addEventListener("pointerup", event => {
+  if (!swipeGesture || swipeGesture.id !== event.pointerId) return;
+  const { dx, dy, dragging } = swipeGesture;
+  if (dragging && Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    stepWord(dx < 0 ? 1 : -1);
+  } else {
+    resetSwipe();
+  }
+});
+$("word-card").addEventListener("pointercancel", resetSwipe);
+
+$("previous-word").addEventListener("click", () => stepWord(-1));
+$("next-word").addEventListener("click", () => stepWord(1));
 $("shuffle").addEventListener("click", shuffleWord);
 $("favorite").addEventListener("click", toggleFavorite);
 $("share").addEventListener("click", shareWord);
@@ -272,7 +351,7 @@ $("language-select").addEventListener("change", event => {
   renderWord(currentIndex);
 });
 document.addEventListener("keydown", event => {
-  if (event.code === "Space" && !event.repeat && document.activeElement === document.body && !$("pocket").open) {
+  if (event.code === "Space" && !window.matchMedia("(max-width: 767px)").matches && !event.repeat && document.activeElement === document.body && !$("pocket").open) {
     event.preventDefault();
     shuffleWord();
   }

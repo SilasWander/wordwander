@@ -8,6 +8,7 @@ window.WORDWANDER_I18N.en = {
     pocket: "My pocket", heroTitle: "A word for<br>that feeling.", intro: "Odd words for ordinary life.",
     shuffle: "Surprise me", note: "{count} words · 6 themes · no homework", quipLabel: "IN OTHER WORDS",
     save: "☆ Keep it", saved: "★ In your pocket", share: "Share this word ↗",
+    previous: "← Previous", next: "Next →", swipeHint: "You can also swipe the card", pagerAria: "Word navigation",
     ticker: ["No pronunciation skills required", "Small words, everyday life", "A good day to wander"],
     collectionTitle: "Browse by theme", collectionIntro: "Careful definitions. Less serious interpretations.", filterAria: "Filter by theme",
     showLess: "Show fewer ↑", showMore: "Show the whole wall ↓ ({count} more)", viewWord: "View {word}, a word from {language}",

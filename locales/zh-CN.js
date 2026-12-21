@@ -8,6 +8,7 @@ window.WORDWANDER_I18N["zh-CN"] = {
     pocket: "我的口袋", heroTitle: "言有尽，<br>意无穷。", intro: "看看别的语言，怎样说日常。",
     shuffle: "随便翻一个词", note: "{count} 个词 · 6 个主题 · 随便看看", quipLabel: "换个说法",
     save: "☆ 收进口袋", saved: "★ 已在口袋", share: "分享给朋友 ↗",
+    previous: "← 上一个", next: "下一个 →", swipeHint: "也可以在卡片上左右滑动", pagerAria: "词语翻页",
     ticker: ["不会发音，也能看懂意思", "词很短，日常很长", "今日宜随便翻翻"],
     collectionTitle: "按主题翻翻", collectionIntro: "词义认真写，联想随便看。", filterAria: "按主题筛选",
     showLess: "收起一点 ↑", showMore: "展开整面词墙 ↓（还有 {count} 个）", viewWord: "查看{language}词语 {word}",
